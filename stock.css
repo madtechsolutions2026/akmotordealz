@@ -290,3 +290,25 @@
   .stock-detail { padding: 20px 18px 24px; }
   .stock-detail h3 { font-size: 19px; }
 }
+
+/* ==================================
+   YARD LOCATION MAP (contact section)
+   ================================== */
+.addr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.directions-btn { text-decoration: none; }
+
+.map-wrap {
+  margin: 4px 0 22px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  aspect-ratio: 16 / 10;
+  background: #24272f;
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
