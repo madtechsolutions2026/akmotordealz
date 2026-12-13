@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stock.css">
 </head>
 
 <body>
@@ -47,6 +48,7 @@
         <li><a href="#about">About Us</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#parts">Spare Parts</a></li>
+        <li><a href="#stock">Stock</a></li>
         <li><a href="#recycling">Recycling</a></li>
         <li><a href="#contact" class="nav-contact">Contact Us ↗</a></li>
       </ul>
@@ -280,19 +282,19 @@
             <div class="tilt-glare"></div>
             <div class="card-img-wrap">
               <img
-                src="assets/service-scrap-car.jpg"
-                alt="Eco-friendly car disposal and recycling yard">
-              <span class="card-img-tag">ECO DISMANTLING</span>
+                src="assets/service-old-car.jpg"
+                alt="Old and unused cars ready for valuation">
+              <span class="card-img-tag">INSTANT VALUATION</span>
             </div>
 
             <div class="card-content">
-              <span class="card-number">02 / ECO-FRIENDLY DISPOSAL</span>
-              <h3>ECO-FRIENDLY DISPOSAL</h3>
+              <span class="card-number">02 / OLD CARS</span>
+              <h3>OLD &amp; UNUSED CARS</h3>
               <p>
-                We buy end-of-life vehicles for eco-friendly
-                dismantling and responsible material recycling.
+                No longer using your car? Contact us
+                to receive a competitive purchase offer.
               </p>
-              <a href="#contact" class="service-link" data-service="Sell Life-Expired Car">CONTACT US ↗</a>
+              <a href="#contact" class="service-link" data-service="Sell Old / Unused Car">SELL YOUR CAR ↗</a>
             </div>
           </article>
 
@@ -300,19 +302,19 @@
             <div class="tilt-glare"></div>
             <div class="card-img-wrap">
               <img
-                src="assets/service-old-car.jpg"
-                alt="Old and unused cars ready for valuation">
-              <span class="card-img-tag">INSTANT VALUATION</span>
+                src="assets/service-scrap-car.jpg"
+                alt="Eco-friendly car disposal and recycling yard">
+              <span class="card-img-tag">ECO DISMANTLING</span>
             </div>
 
             <div class="card-content">
-              <span class="card-number">03 / OLD CARS</span>
-              <h3>OLD &amp; UNUSED CARS</h3>
+              <span class="card-number">03 / ECO-FRIENDLY DISPOSAL</span>
+              <h3>ECO-FRIENDLY DISPOSAL</h3>
               <p>
-                No longer using your car? Contact us
-                to receive a competitive purchase offer.
+                We buy end-of-life vehicles for eco-friendly
+                dismantling and responsible material recycling.
               </p>
-              <a href="#contact" class="service-link" data-service="Sell Old / Unused Car">SELL YOUR CAR ↗</a>
+              <a href="#contact" class="service-link" data-service="Sell Life-Expired Car">CONTACT US ↗</a>
             </div>
           </article>
 
@@ -443,6 +445,31 @@
 
       </div>
     </section>
+
+    <!-- AVAILABLE STOCK (managed from /admin) -->
+    <section class="section stock" id="stock">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-tag">LIVE INVENTORY</span>
+          <h2>AVAILABLE <span>STOCK</span></h2>
+          <p>Genuine used parts currently in our yard. Tap any item to see photos and details.</p>
+        </div>
+
+        <div class="stock-filter" id="stockFilter" role="tablist" aria-label="Filter stock by category" hidden></div>
+
+        <div class="stock-grid" id="stockGrid" aria-live="polite">
+          <p class="stock-state">Loading stock&hellip;</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STOCK DETAILS MODAL -->
+    <div class="stock-modal" id="stockModal" role="dialog" aria-modal="true" hidden>
+      <div class="stock-modal-backdrop" data-close></div>
+      <div class="stock-modal-panel"></div>
+    </div>
 
     <!-- SCRAP RECYCLING -->
     <section class="section recycling" id="recycling">
@@ -784,6 +811,7 @@
   </a>
 
   <script src="script.js"></script>
+  <script src="stock.js"></script>
 
 </body>
 </html>

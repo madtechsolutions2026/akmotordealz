@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Stock Admin | AK MOTORDEALZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section class="login" id="loginView" hidden>
+    <form class="login-card" id="loginForm">
+      <img src="assets/logo-wide.png" alt="AK MOTORDEALZ" class="login-logo">
+      <h1>Stock Admin</h1>
+      <p>Sign in to add and update products.</p>
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary" id="loginBtn">Sign in</button>
+      <p class="form-error" id="loginError" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div class="app" id="appView" hidden>
+    <header class="topbar">
+      <img src="assets/logo-wide.png" alt="AK MOTORDEALZ" class="top-logo">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="products" role="tab">Products</button>
+        <button class="tab" data-tab="categories" role="tab">Categories</button>
+      </nav>
+      <div class="top-actions">
+        <a href="/#stock" target="_blank" rel="noopener" class="link-btn">View site ↗</a>
+        <button class="link-btn" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- PRODUCTS TAB -->
+      <section id="productsTab">
+        <div class="toolbar">
+          <div>
+            <h2>Products</h2>
+            <p class="muted" id="productSummary"></p>
+          </div>
+          <button class="btn btn-primary" id="addProductBtn">+ Add product</button>
+        </div>
+        <div class="filters">
+          <input type="search" id="productSearch" placeholder="Search by name or car model">
+          <select id="productCatFilter"><option value="">All categories</option></select>
+          <select id="productStatusFilter">
+            <option value="">Any status</option>
+            <option value="available">In stock</option>
+            <option value="sold">Sold out</option>
+          </select>
+        </div>
+        <div class="product-list" id="productList"></div>
+      </section>
+
+      <!-- CATEGORIES TAB -->
+      <section id="categoriesTab" hidden>
+        <div class="toolbar">
+          <div>
+            <h2>Categories</h2>
+            <p class="muted">Lower "order" numbers show first on the website.</p>
+          </div>
+        </div>
+        <form class="cat-form card" id="catForm">
+          <input type="hidden" id="catId">
+          <div class="grid-3">
+            <div class="field">
+              <label for="catName">Name *</label>
+              <input id="catName" maxlength="60" required placeholder="e.g. Engines">
+            </div>
+            <div class="field">
+              <label for="catOrder">Order</label>
+              <input id="catOrder" type="number" min="0" max="999" value="0">
+            </div>
+            <div class="field span-3">
+              <label for="catDesc">Description</label>
+              <input id="catDesc" maxlength="300" placeholder="Optional">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="catCancel" hidden>Cancel edit</button>
+            <button type="submit" class="btn btn-primary" id="catSubmit">Add category</button>
+          </div>
+        </form>
+        <div class="cat-list" id="catList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PRODUCT FORM DRAWER -->
+  <div class="drawer" id="productDrawer" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <form class="drawer-panel" id="productForm" novalidate>
+      <div class="drawer-head">
+        <h2 id="productFormTitle">Add product</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <input type="hidden" id="pId">
+
+        <div class="field">
+          <label>Photos <span class="muted">(up to 8, first one is the cover)</span></label>
+          <div class="photo-grid" id="photoGrid"></div>
+          <label class="photo-add" id="photoAdd">
+            <input type="file" id="photoInput" accept="image/*" multiple hidden>
+            <span>+ Add photos</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="pName">Product name *</label>
+          <input id="pName" maxlength="120" required placeholder="e.g. Swift Dzire front bumper">
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="pCategory">Category *</label>
+            <select id="pCategory" required></select>
+          </div>
+          <div class="field">
+            <label for="pStatus">Status</label>
+            <select id="pStatus">
+              <option value="available">In stock</option>
+              <option value="sold">Sold out</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pPrice">Price (₹)</label>
+            <input id="pPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="Leave empty = 'Ask for price'">
+          </div>
+          <div class="field">
+            <label for="pQty">Quantity</label>
+            <input id="pQty" type="number" min="0" step="1" inputmode="numeric" value="1">
+          </div>
+          <div class="field">
+            <label for="pCondition">Condition</label>
+            <input id="pCondition" maxlength="40" list="conditionList" placeholder="e.g. Good">
+            <datalist id="conditionList">
+              <option value="Like new"><option value="Good"><option value="Fair"><option value="Needs repair">
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="pCarModel">Fits car model</label>
+            <input id="pCarModel" maxlength="120" placeholder="e.g. Maruti Swift 2018">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pDesc">Details</label>
+          <textarea id="pDesc" rows="5" maxlength="2000" placeholder="Specs, part number, warranty, anything the buyer should know"></textarea>
+        </div>
+
+        <p class="form-error" id="productError" role="alert"></p>
+      </div>
+
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="productSubmit">Save product</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
